@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  web:
+    build: ./backend
+    env_file: .env
+    ports:
+      - '8000:8000'
+    depends_on:
+      - db
+  frontend:
+    build: ./frontend
+    ports:
+      - '3000:3000'
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: example
+      POSTGRES_DB: kashogie
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
