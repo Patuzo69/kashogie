@@ -1,4 +1,10 @@
-venv
-.env
-node_modules
-frontend/out
+# Terraform local data
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+crash.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
